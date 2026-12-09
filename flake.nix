@@ -3,7 +3,7 @@
 
   inputs = {
     nixpkgs.url = "nixpkgs/nixos-unstable";
-    nixpkgs-stable.url = "nixpkgs/nixos-26.05";
+    nixpkgs-stable.url = "nixpkgs/nixos-26.11";
     stylix = {
       url = "github:nix-community/stylix";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -54,8 +54,20 @@
         steamRemote = "gamescope --mangoapp -e -w 2560 -W 2560 -h 1600 -H 1600 -r 90 -- steam";
       };
       # ---------- VARIABLES ---------- #
-      pkgs = nixpkgs.legacyPackages.${systemSettings.system};
-      pkgs-stable = nixpkgs-stable.legacyPackages.${systemSettings.system};
+      # pkgs = nixpkgs.legacyPackages.${systemSettings.system};
+      # pkgs-stable = nixpkgs-stable.legacyPackages.${systemSettings.system};
+      pkgs = import nixpkgs {
+        system = systemSettings.system;
+        config = {
+          allowUnfree = true;
+        };
+      };
+      pkgs-stable = import nixpkgs-stable {
+        system = systemSettings.system;
+        config = {
+          allowUnfree = true;
+        };
+      };
     in
     {
       nixosConfigurations = {
@@ -75,6 +87,7 @@
                 extraSpecialArgs = {
                   inherit systemSettings;
                   inherit userSettings;
+                  inherit pkgs;
                   inherit pkgs-stable;
                 };
               };
@@ -83,6 +96,7 @@
           specialArgs = {
             inherit systemSettings;
             inherit userSettings;
+            inherit pkgs;
             inherit pkgs-stable;
           };
         };
@@ -119,6 +133,7 @@
           specialArgs = {
             inherit systemSettings;
             inherit userSettings;
+            inherit pkgs;
             inherit pkgs-stable;
           };
         };

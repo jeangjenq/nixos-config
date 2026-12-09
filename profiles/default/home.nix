@@ -49,11 +49,9 @@
       seahorse
 
       # comms
-      discord
       newsflash
       proton-vpn
       moonlight-qt
-      signal-desktop
 
       # create
       gimp
@@ -73,7 +71,6 @@
       yt-dlp
       ffmpeg
       feishin
-      jellyfin-media-player
 
       # dev
       remmina
@@ -81,6 +78,9 @@
       veracrypt
     ])
     ++ (with pkgs-stable; [
+      discord
+      signal-desktop
+      jellyfin-media-player
     ]);
 
   home.sessionVariables = {

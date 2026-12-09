@@ -1,5 +1,4 @@
 {
-  config,
   pkgs,
   lib,
   systemSettings,
@@ -34,8 +33,8 @@ in
       ];
       display-drun = "Applications:";
       show-icons = true;
-      # matching = "fuzzy";
-      font = "${config.stylix.fonts.monospace.name} 12";
+      # different font size than stylix settings
+      # font = lib.mkForce "${config.stylix.fonts.monospace.name} 12";
     };
   };
 
